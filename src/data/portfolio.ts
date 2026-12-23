@@ -168,17 +168,17 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'designinspire',
-    tag: '04 · Paid Carousel CTR',
+    tag: '04 · <48h Paid Carousel',
     category: 'Paid Ads Creative',
     type: 'Paid + Organic',
-    title: '49.9K Views & 816 External Link Taps for HKTDC',
+    title: '49.9K Views & 816 Link Taps in Under 48 Hours for HKTDC',
     client: 'HKTDC · DesignInspire Exhibition',
-    format: 'Client-Boosted Editorial Carousel',
+    format: '10-Slide Client-Boosted Carousel · <48h Live Window',
     coverImage: '/images/case-designinspire.png',
-    igUrl: 'https://www.instagram.com/p/Df8yo78CDAA/', // 請換成該帖文實際網址
-    headlineStat: { value: '816', label: 'External Link Taps' },
+    igUrl: 'https://www.instagram.com/p/Df8yo78CDAA/', // 記得換成該帖文實際網址
+    headlineStat: { value: '816', label: 'Link Taps in <48h' },
     metrics: [
-      { value: '49.9K', label: 'Total Views' },
+      { value: '49.9K', label: 'Views (<48h)' },
       { value: '33.3K', label: 'Unique Viewers' },
       { value: '876', label: 'Interactions' },
       { value: '377', label: 'Shares & Saves' },
@@ -189,14 +189,14 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Mid-to-Late Slide Like Share', value: 47.8 },
     ],
     challenge:
-      'Create an ad-ready editorial carousel for a statutory trade body that holds attention under paid distribution and drives measurable click-throughs.',
+      'Following statutory client approval workflows, the post went live midway through a 3-day exhibition (Nov 20, 1:00 PM)—leaving under 48 hours to showcase 4+ curated zones and drive free visitor registrations.',
     strategy: [
-      'Built strong visual contrast across exhibition zones—blending Italian design heritage with iconic Hong Kong neon aesthetics.',
-      'Maintained swipe depth even on cold ad traffic: nearly half of all likes occurred on Slide 2 and beyond (Slide 1: 259, Slide 2: 84, Slide 3: 53, Slide 4: 30+).',
-      'Aligned copy pacing directly toward exhibition registration, generating 816 external link taps (~2.45% click-to-viewer rate).',
+      'Distilled a complex institutional brief (ABITO/HK, atelier oï, Cabinets of Wonders, House of Lumière & Boutique) into a cohesive 10-slide magazine tour without reading like a press release.',
+      'Alternated moody full-bleed visuals with 50/50 split-screen contrasts (e.g., Italian archives vs. HK neon) to sustain swipe depth on cold ad traffic—nearly half of all likes occurred on Slide 2+.',
+      'Closed with an urgency-driven visual CTA (a flip-clock reading "NOW" paired with scannable venue & free-entry details), generating 816 external link taps (~2.45% click-to-viewer rate) in less than two days.',
     ],
     takeaway:
-      'Proves the editorial carousel system scales seamlessly from organic growth to client-funded paid acquisition campaigns.',
+      'Demonstrates the ability to navigate formal corporate approval cycles while delivering high-velocity, ad-ready creatives that convert under ultra-tight event windows.',
   },
   {
     id: 'ekcc',
