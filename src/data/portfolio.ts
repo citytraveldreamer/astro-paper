@@ -127,11 +127,11 @@ export const caseStudies: CaseStudy[] = [
       'Reinvent Hong Kong’s most over-photographed landmark into a fresh, high-share route even in overcast, foggy weather.',
     strategy: [
       'Deployed a Slide-2 split-screen contrast hook (Crowded Lion’s Pavilion vs. Empty Secret Garden) to stop mid-scroll drop-off.',
-      'Turned misty weather into a moody editorial color grade while weaving in heritage landmarks and soft F&B spotlights (The Peak Lookout).',
-      'Engineered a 3-tier Comment-to-DM value stack ("山頂"): Google Maps pin + Full Web Guide + Fast-Track Tram Ticket link.',
+      'Turned misty weather into a moody editorial color grade while weaving in Grade-1 heritage landmarks and soft F&B spotlights (The Peak Lookout).',
+      'Engineered a 3-tier Comment-to-DM funnel ("山頂") routing 1.1K leads into a custom Astro web guide equipped with an interactive Google Maps route, contextual booking cards, and an internal cross-sell CTA driving readers straight to partner restaurant The Peak Lookout.',
     ],
     takeaway:
-      'Demonstrates full-funnel conversion architecture—turning passive social reach into owned website traffic and ticket affiliate clicks.',
+      'Demonstrates true end-to-end conversion architecture—bridging viral Instagram discovery into owned SEO media, partner restaurant cross-selling, and high-intent ticket/hotel clicks.',
   },
   {
     id: 'ramen',
@@ -246,8 +246,8 @@ export const methodologySteps = [
   },
   {
     step: '03',
-    title: 'Automated Conversion Loop',
-    desc: 'Saveable utility cards paired with Comment-to-DM workflows that turn passive reach into bookings, web traffic, ticket sales, or footfall.',
+    title: 'Automated Conversion & Owned Media Loop',
+    desc: 'Saveable utility cards and Comment-to-DM workflows that route social attention directly into fast, SEO-ready editorial guides with structured booking cards, custom maps, and partner cross-sells.',
   },
 ];
 
