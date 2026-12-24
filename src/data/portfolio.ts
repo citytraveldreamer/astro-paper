@@ -29,7 +29,7 @@ export const siteConfig = {
   // 更新好 LinkedIn 後再把網址貼在這裡；留空時頁面會自動隱藏按鈕
   linkedinUrl: 'https://www.linkedin.com/in/kenliuhk/',
   // 把新版 PDF 放進 Astro 的 public/downloads/ 資料夾即可一鍵下載
-  portfolioPdfUrl: '/downloads/Ken-Liu-Strategy-Portfolio.pdf',
+  portfolioPdfUrl: '/downloads/Ken-Liu-Portfolio-2027.pdf',
   mediaKitPdfUrl: '/downloads/Ken-Liu-Media-Kit.pdf',
   portraitImage: '/images/ken-portrait.jpg',
 };
