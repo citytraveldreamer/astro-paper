@@ -30,7 +30,7 @@ export const siteConfig = {
   linkedinUrl: 'https://www.linkedin.com/in/kenliuhk/',
   // 把新版 PDF 放進 Astro 的 public/downloads/ 資料夾即可一鍵下載
   portfolioPdfUrl: '/downloads/Ken-Liu-Portfolio-2027.pdf',
-  mediaKitPdfUrl: '/downloads/Ken-Liu-Media-Kit.pdf',
+  mediaKitPdfUrl: '/downloads/Ken-Liu-Media-Kit-2027.pdf',
   portraitImage: '/images/ken-portrait.jpg',
 };
 
