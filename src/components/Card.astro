@@ -7,60 +7,154 @@ import { Image } from "astro:assets";
 
 type Props = {
   variant?: "h2" | "h3";
+  layout?: "lead" | "grid" | "list";
 } & CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const {
+  variant: Heading = "h2",
+  layout = "list",
+  id,
+  data,
+  filePath,
+} = Astro.props;
 const { title, description, thumbnail, ...props } = data;
+
+const href = getPostUrl(id, filePath, Astro.currentLocale);
+const isEn =
+  Astro.url.pathname.startsWith("/en/") || Astro.url.pathname === "/en";
+const leadLabel = isEn ? "LATEST FEATURE" : "最新精選 · FEATURED STORY";
+const readMoreLabel = isEn ? "Read Story →" : "閱讀全文 →";
 ---
 
-<li class="my-8">
-  {/* 手機版直排 (flex-col)，電腦版橫排 (sm:flex-row) */}
-  <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
-    
-    {/* 圖片區塊 */}
-    {/* 手機版：預設在上方，佔滿全寬 (w-full) */}
-    {/* 電腦版：排在右側 (sm:order-2)，固定寬度 240px (sm:w-60) */}
-    {thumbnail && (
-      <a 
-        href={getPostUrl(id, filePath, Astro.currentLocale)} 
-        class="w-full sm:w-60 sm:order-2 flex-shrink-0"
-      >
-        <Image
-          src={thumbnail}
-          alt={title}
-          width={600}
-          height={338}
-          class="w-full aspect-[16/9] sm:aspect-[4/3] object-cover rounded-lg hover:opacity-80 transition-opacity shadow-sm"
-        />
-      </a>
-    )}
+{
+  layout === "lead" ? (
+    /* ===== 1. 首頁置頂雜誌頭條卡（桌面左 7 欄大圖 ＋ 右 5 欄內文） ===== */
+    <article class="group border-border border-b pb-10">
+      <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
+        {thumbnail && (
+          <a
+            href={href}
+            class="border-border/70 block overflow-hidden rounded-xl border md:col-span-7"
+          >
+            <Image
+              src={thumbnail}
+              alt={title}
+              width={1000}
+              height={625}
+              class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </a>
+        )}
 
-    {/* 文字區塊 */}
-    {/* 手機版：在圖片下方 */}
-    {/* 電腦版：排在左側 (sm:order-1)，佔據剩餘空間 (flex-1) */}
-    <div class="flex-1 w-full sm:order-1">
-      <a
-        href={getPostUrl(id, filePath, Astro.currentLocale)}
-        class:list={[
-          "text-accent inline-block text-xl font-medium",
-          "decoration-dashed underline-offset-4 hover:underline",
-          "focus-visible:no-underline focus-visible:underline-offset-0",
-        ]}
-      >
-        <Heading transition:name={toTransitionName(title)}>
-          {title}
-        </Heading>
-      </a>
-      
-      <div class="mt-1">
-        <Datetime {...props} />
+        <div class:list={[thumbnail ? "md:col-span-5" : "md:col-span-12"]}>
+          <div class="text-accent font-mono text-xs font-medium tracking-[0.12em] uppercase">
+            {leadLabel}
+          </div>
+
+          <a href={href} class="mt-3 block focus-visible:no-underline">
+            <Heading
+              transition:name={toTransitionName(title)}
+              class="font-serif text-foreground group-hover:text-accent text-2xl leading-snug font-semibold transition-colors sm:text-3xl"
+            >
+              {title}
+            </Heading>
+          </a>
+
+          <div class="text-muted-foreground mt-3 text-xs">
+            <Datetime {...props} />
+          </div>
+
+          <p class="text-muted-foreground mt-4 line-clamp-3 text-sm leading-relaxed sm:text-[15px]">
+            {description}
+          </p>
+
+          <a
+            href={href}
+            class="text-accent mt-5 inline-flex items-center font-mono text-xs font-medium tracking-wider uppercase transition-opacity hover:opacity-75"
+          >
+            {readMoreLabel}
+          </a>
+        </div>
       </div>
-      
-      {/* 描述文字限制行數，避免過長 */}
-      <p class="mt-3 text-skin-base line-clamp-3 sm:line-clamp-none">
-        {description}
-      </p>
-    </div>
+    </article>
+  ) : layout === "grid" ? (
+    /* ===== 2. 首頁 2 欄雜誌封面大圖卡片 ===== */
+    <li class="group list-none">
+      <article class="flex h-full flex-col">
+        {thumbnail && (
+          <a
+            href={href}
+            class="border-border/70 mb-4 block overflow-hidden rounded-xl border"
+          >
+            <Image
+              src={thumbnail}
+              alt={title}
+              width={800}
+              height={500}
+              class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </a>
+        )}
 
-  </div>
-</li>
+        <div class="text-muted-foreground text-xs">
+          <Datetime {...props} />
+        </div>
+
+        <a href={href} class="mt-2 block focus-visible:no-underline">
+          <Heading
+            transition:name={toTransitionName(title)}
+            class="font-serif text-foreground group-hover:text-accent text-xl leading-snug font-semibold transition-colors"
+          >
+            {title}
+          </Heading>
+        </a>
+
+        <p class="text-muted-foreground mt-2.5 line-clamp-2 text-sm leading-relaxed">
+          {description}
+        </p>
+      </article>
+    </li>
+  ) : (
+    /* ===== 3. 預設清單樣式（用於 /posts/、/tags/ 等列表頁） ===== */
+    <li class="border-border/60 my-0 border-b py-7 last:border-b-0">
+      <div class="group flex flex-col items-start gap-4 sm:flex-row sm:gap-6">
+        {thumbnail && (
+          <a
+            href={href}
+            class="border-border/70 w-full flex-shrink-0 overflow-hidden rounded-xl border sm:order-2 sm:w-56"
+          >
+            <Image
+              src={thumbnail}
+              alt={title}
+              width={600}
+              height={375}
+              class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </a>
+        )}
+
+        <div class="w-full flex-1 sm:order-1">
+          <div class="text-muted-foreground mb-1.5 text-xs">
+            <Datetime {...props} />
+          </div>
+
+          <a
+            href={href}
+            class="inline-block focus-visible:no-underline"
+          >
+            <Heading
+              transition:name={toTransitionName(title)}
+              class="font-serif text-foreground group-hover:text-accent text-xl leading-snug font-semibold transition-colors"
+            >
+              {title}
+            </Heading>
+          </a>
+
+          <p class="text-muted-foreground mt-2.5 line-clamp-3 text-sm leading-relaxed sm:line-clamp-2">
+            {description}
+          </p>
+        </div>
+      </div>
+    </li>
+  )
+}

@@ -21,10 +21,12 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedEnglishPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const visibleRecentPosts = recentPosts.slice(0, postsConfig.perIndex);
+const [leadPost, ...gridPosts] = visibleRecentPosts;
 const homePath = "/en/";
 ---
 
-<Layout title="City Travel Dreamer">
+<Layout title="The Flâneur · City Travel Dreamer">
   <Header />
   <main
     id="main-content"
@@ -32,38 +34,57 @@ const homePath = "/en/";
     data-home-path={homePath}
     class="app-layout"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        The Flâneur
-      </h1>
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+    <section id="hero" class="border-border border-b pt-10 pb-10 sm:pt-14 sm:pb-12">
+      <div class="text-accent font-mono text-xs font-medium tracking-[0.14em] uppercase">
+        CITY TRAVEL DREAMER · EDITORIAL JOURNAL
+      </div>
 
-      <p class="leading-relaxed">
-        I am a quiet observer, accustomed to staying behind the lens to capture the world through light and shadow. Here, I invite you to step away from the crowd and discover the authentic, quiet soul of the city, embracing a refined urban pace and slow-living stories.
-      </p>
-      <p class="mt-4 text-sm opacity-85">
-        Feel free to connect on Instagram, or click below to explore my curated guides, food recommendations, and travel logs.
-      </p>
+      <div class="mt-3 flex items-baseline gap-3">
+        <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+          The Flâneur
+        </h1>
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="inline-block opacity-75 transition-opacity hover:opacity-100"
+          aria-label="RSS Feed"
+          title="RSS Feed"
+        >
+          <IconRss
+            width={18}
+            height={18}
+            class="stroke-accent stroke-2.5 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS Feed</span>
+        </a>
+      </div>
+
+      <div class="max-w-2xl">
+        <p class="text-foreground/90 mt-5 text-[15px] leading-relaxed sm:text-base">
+          I am a quiet observer, accustomed to staying behind the lens to capture the world through light and shadow. Here, I invite you to step away from the crowd and discover the authentic, quiet soul of the city, embracing a refined urban pace and slow-living stories.
+        </p>
+        <p class="text-muted-foreground mt-3 text-sm leading-relaxed">
+          Feel free to connect on Instagram, or click below to explore my curated guides, food recommendations, and travel logs.
+        </p>
+      </div>
+
       {
         socials.length > 0 && (
-          <div class="mt-6 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div class="flex items-center">
+              <div class="text-muted-foreground me-2 font-mono text-xs tracking-wider uppercase whitespace-nowrap">
+                {t.home.socialLinks}:
+              </div>
+              <Socials />
             </div>
-            <Socials />
+            <a
+              href="https://work.citytraveldreamer.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent font-mono text-xs font-medium tracking-wider uppercase underline-offset-4 hover:underline"
+            >
+              B2B Portfolio &amp; Media Kit ↗
+            </a>
           </div>
         )
       }
@@ -74,16 +95,21 @@ const homePath = "/en/";
         <section
           id="featured"
           class:list={[
-            "pt-12 pb-6",
+            "pt-12 pb-10",
             { "border-border border-b": recentPosts.length > 0 },
           ]}
         >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
+          <div class="mb-8 flex items-baseline justify-between">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+              {t.home.featured}
+            </h2>
+            <span class="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+              CURATED
+            </span>
+          </div>
+          <ul class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
             {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
+              <Card variant="h3" layout="grid" {...data} />
             ))}
           </ul>
         </section>
@@ -91,22 +117,35 @@ const homePath = "/en/";
     }
 
     {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
+      visibleRecentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-8">
+          <div class="mb-8 flex items-baseline justify-between">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+              {t.home.recentPosts}
+            </h2>
+            <span class="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+              LATEST STORIES
+            </span>
+          </div>
+
+          {leadPost && <Card variant="h3" layout="lead" {...leadPost} />}
+
+          {gridPosts.length > 0 && (
+            <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+              {gridPosts.map(data => (
+                <Card variant="h3" layout="grid" {...data} />
+              ))}
+            </ul>
+          )}
         </section>
       )
     }
 
-    <div class="my-8 text-center">
-      <LinkButton href="/en/posts/">
+    <div class="mt-8 mb-14 text-center">
+      <LinkButton
+        href="/en/posts/"
+        class="border-border hover:border-accent hover:text-accent inline-flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-medium transition-colors"
+      >
         {t.home.allPosts}
         <IconArrowRight class="inline-block rtl:-rotate-180" />
       </LinkButton>

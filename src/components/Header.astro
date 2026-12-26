@@ -1,5 +1,4 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
@@ -27,10 +26,9 @@ const navText = {
   tags: isEn ? "Tags" : "標籤",
   about: isEn ? "About" : "關於我",
   archives: isEn ? "Archives" : "歸檔",
+  portfolio: isEn ? "Portfolio ↗" : "商業合作 ↗",
 };
 
-// Strip the base prefix so isActive comparisons work regardless of deploy subdirectory.
-// e.g. with base "/blog": "/blog/posts/slug" → "/posts/slug"
 const relativePath = stripBase(pathname);
 const pathWithoutTrailingSlash =
   relativePath.endsWith("/") && relativePath !== "/"
@@ -62,9 +60,9 @@ const isActive = (path: string) => {
   >
     <a
       href={isEn ? "/en/" : "/"}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="font-serif text-foreground absolute py-1 text-xl leading-8 font-semibold tracking-tight whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
-      {siteTitle}
+      {siteTitle}<span class="text-accent">.</span>
     </a>
     <nav
       id="nav-menu"
@@ -84,7 +82,7 @@ const isActive = (path: string) => {
       </button>
       <ul
         id="menu-items"
-        class="[&>li>a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
+        class="[&>li>a]:hover:text-accent mt-4 hidden w-48 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:items-center sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 sm:[&>li]:flex sm:[&>li]:items-center [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:text-sm [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
       >
         <li class="col-span-2">
           <a
@@ -110,6 +108,16 @@ const isActive = (path: string) => {
             {navText.about}
           </a>
         </li>
+        <li class="col-span-2">
+          <a
+            href="https://work.citytraveldreamer.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="!text-accent hover:!bg-accent hover:!text-accent-foreground border-accent/45 rounded-full border !px-3.5 !py-1.5 text-xs tracking-wide transition-colors sm:!py-1"
+          >
+            {navText.portfolio}
+          </a>
+        </li>
         {
           features.showArchives && (
             <li class="col-span-2">
@@ -122,7 +130,7 @@ const isActive = (path: string) => {
                 title={navText.archives}
                 aria-label={navText.archives}
               >
-                <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
+                <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-5 sm:-translate-x-1/2 sm:-translate-y-1/2" />
                 <span class="sm:sr-only">{navText.archives}</span>
                 {isActive("/archives") && (
                   <IconUnderline
@@ -136,14 +144,14 @@ const isActive = (path: string) => {
         }
         {
           features.search !== false && (
-            <li class="col-span-1 flex items-center justify-center">
+            <li class="col-span-2 flex items-center justify-center sm:col-span-1">
               <LinkButton
                 href={`${basePath}/search/`}
                 class:list={["focus-outline relative size-8"]}
                 title={t.nav.search}
                 aria-label={t.nav.search}
               >
-                <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
+                <IconSearch class="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2" />
                 <span class="sr-only">{t.nav.search}</span>
                 {isActive("/search") && (
                   <IconUnderline
