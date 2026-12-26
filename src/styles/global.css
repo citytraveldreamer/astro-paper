@@ -19,6 +19,43 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* 標題統一使用襯線字體並啟用 Playfair Display 齊線數字 (Lining Figures) */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
+    font-family: var(--font-serif);
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: "lnum" 1;
+  }
+
+  /* 全站文章日期統一使用 JetBrains Mono 等寬數字 */
+  time {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 雙語專屬閱讀微調：中文呼吸感 vs 英文緊湊雜誌感 */
+html[lang^="zh"] body {
+  letter-spacing: 0.02em;
+}
+html[lang^="zh"] .app-prose p,
+html[lang^="zh"] .app-prose li {
+  line-height: 1.88;
+}
+html[lang^="en"] body {
+  letter-spacing: 0;
+}
+html[lang^="en"] .app-prose p,
+html[lang^="en"] .app-prose li {
+  line-height: 1.72;
+}
+html[lang^="en"] h1,
+html[lang^="en"] h2 {
+  letter-spacing: -0.015em;
 }
 
 @utility max-w-app {
@@ -29,8 +66,13 @@
   @apply max-w-app mx-auto w-full px-4;
 }
 
+/* 首頁自動放寬至雜誌網格寬度 (1024px)，並讓 Header 與 Footer 同步切齊 */
+body:has(main[data-layout="index"]) :is(.app-layout, .max-w-app) {
+  max-width: 64rem;
+}
+
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply text-accent underline decoration-accent decoration-2 underline-offset-8;
 }
 
 :target {
@@ -46,4 +88,48 @@ article :is(h1, h2, h3, h4, h5, h6) a[href^="#"]::before,
 article :is(h1, h2, h3, h4, h5, h6) a[href^="#"]::after {
   display: none !important;
   content: none !important;
+}
+
+/* ===== 覆寫 rehype-callouts（EDITOR'S TIP 與餐廳資訊卡）：青綠色 → 暖紙白＋暖琥珀橘 ===== */
+.callout {
+  --callout-color: 212, 130, 74;
+  background-color: #FAF8F4 !important;
+  border: 1px solid #E0DBD1 !important;
+  border-left: 3px solid #D4824A !important;
+  border-radius: 0.75rem !important;
+  padding: 1.25rem 1.5rem !important;
+  margin-block: 1.75rem !important;
+  box-shadow: 0 1px 2px rgba(17, 19, 18, 0.03);
+}
+
+.callout .callout-title {
+  color: #D4824A !important;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  gap: 0.5rem;
+}
+
+.callout .callout-icon svg {
+  color: #D4824A !important;
+  stroke: #D4824A !important;
+}
+
+.callout .callout-content {
+  color: #111312 !important;
+  margin-top: 0.5rem;
+}
+
+.callout .callout-content a {
+  color: #D4824A !important;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 130, 74, 0.4);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.callout .callout-content a:hover {
+  border-bottom-color: #D4824A;
+  opacity: 0.85;
 }
