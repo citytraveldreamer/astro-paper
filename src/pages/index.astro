@@ -22,6 +22,8 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const visibleRecentPosts = recentPosts.slice(0, postsConfig.perIndex);
+const [leadPost, ...gridPosts] = visibleRecentPosts;
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -33,40 +35,59 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        都市遊魂
-      </h1>
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+    <section id="hero" class="border-border border-b pt-10 pb-10 sm:pt-14 sm:pb-12">
+      <div class="text-accent font-mono text-xs font-medium tracking-[0.14em] uppercase">
+        CITY TRAVEL DREAMER · EDITORIAL JOURNAL
+      </div>
 
-      <p class="leading-relaxed">
-        我是一個安靜的觀察者，習慣躲在相機背後，用光影與構圖記錄世界。
-        在這裡，我將帶你避開喧囂的人潮，走進城市最寫實、也最安靜的靈魂隱處，
-        抽離出屬於都會品味的節奏，並分享慢活旅居的質感日常。
-      </p>
-      <p class="mt-4 text-sm opacity-85">
-        歡迎在 Instagram 留言互動，或是隨時點擊下方探索我的私藏美食、深度地圖攻略與午夜獨白。
-      </p>
+      <div class="mt-3 flex items-baseline gap-3">
+        <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+          都市遊魂
+        </h1>
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="inline-block opacity-75 transition-opacity hover:opacity-100"
+          aria-label="RSS Feed"
+          title="RSS Feed"
+        >
+          <IconRss
+            width={18}
+            height={18}
+            class="stroke-accent stroke-2.5 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS Feed</span>
+        </a>
+      </div>
+
+      <div class="max-w-2xl">
+        <p class="text-foreground/90 mt-5 text-[15px] leading-8 sm:text-base">
+          我是一個安靜的觀察者，習慣躲在相機背後，用光影與構圖記錄世界。
+          在這裡，我將帶你避開喧囂的人潮，走進城市最寫實、也最安靜的靈魂隱處，
+          抽離出屬於都會品味的節奏，並分享慢活旅居的質感日常。
+        </p>
+        <p class="text-muted-foreground mt-3 text-sm leading-7">
+          歡迎在 Instagram 留言互動，或是隨時點擊下方探索我的私藏美食、深度地圖攻略與午夜獨白。
+        </p>
+      </div>
+
       {
         socials.length > 0 && (
-          <div class="mt-6 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div class="flex items-center">
+              <div class="text-muted-foreground me-2 font-mono text-xs tracking-wider uppercase whitespace-nowrap">
+                {t.home.socialLinks}:
+              </div>
+              <Socials />
             </div>
-            <Socials />
+            <a
+              href="https://work.citytraveldreamer.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent font-mono text-xs font-medium tracking-wider uppercase underline-offset-4 hover:underline"
+            >
+              B2B 商業合作與作品集 ↗
+            </a>
           </div>
         )
       }
@@ -77,16 +98,21 @@ const homePath = getRelativeLocaleUrl(locale, "");
         <section
           id="featured"
           class:list={[
-            "pt-12 pb-6",
+            "pt-12 pb-10",
             { "border-border border-b": recentPosts.length > 0 },
           ]}
         >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
+          <div class="mb-8 flex items-baseline justify-between">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+              {t.home.featured}
+            </h2>
+            <span class="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+              CURATED
+            </span>
+          </div>
+          <ul class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
             {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
+              <Card variant="h3" layout="grid" {...data} />
             ))}
           </ul>
         </section>
@@ -94,22 +120,35 @@ const homePath = getRelativeLocaleUrl(locale, "");
     }
 
     {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
+      visibleRecentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-8">
+          <div class="mb-8 flex items-baseline justify-between">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+              {t.home.recentPosts}
+            </h2>
+            <span class="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+              LATEST STORIES
+            </span>
+          </div>
+
+          {leadPost && <Card variant="h3" layout="lead" {...leadPost} />}
+
+          {gridPosts.length > 0 && (
+            <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+              {gridPosts.map(data => (
+                <Card variant="h3" layout="grid" {...data} />
+              ))}
+            </ul>
+          )}
         </section>
       )
     }
 
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+    <div class="mt-8 mb-14 text-center">
+      <LinkButton
+        href={getRelativeLocaleUrl(locale, "posts")}
+        class="border-border hover:border-accent hover:text-accent inline-flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-medium transition-colors"
+      >
         {t.home.allPosts}
         <IconArrowRight class="inline-block rtl:-rotate-180" />
       </LinkButton>
